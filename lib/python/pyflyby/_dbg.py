@@ -17,6 +17,7 @@ from   types                    import CodeType, FrameType, TracebackType
 from   collections.abc          import Callable
 
 from   pyflyby._file            import Filename
+from security import safe_command
 
 
 """
@@ -1074,7 +1075,7 @@ def inject(pid, statements, wait=True, show_gdb_output=False):
         ['gdb', str(python_path), '-p', str(pid), '-batch', '--interpreter=mi']
         + [ '-eval-command=call %s' % (c,) for c in gdb_commands ])
     output = None if show_gdb_output else _dev_null()
-    process = subprocess.Popen(command,
+    process = safe_command.run(subprocess.Popen, command,
                                stdin=_dev_null(),
                                stdout=output,
                                stderr=output)

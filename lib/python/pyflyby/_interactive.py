@@ -35,6 +35,7 @@ from   pyflyby._parse           import PythonBlock
 from   pyflyby._util            import (AdviceCtx, Aspect, CwdCtx,
                                         FunctionWithGlobals, NullCtx, advise,
                                         indent)
+from security import safe_command
 
 if False:
     __original__ = None # for pyflakes
@@ -333,8 +334,7 @@ def _python_can_import_pyflyby(expected_path, sys_path_entry=None):
         if sys_path_entry is not None:
             impcmd = "import sys; sys.path.insert(0, %r)\n" % (sys_path_entry,)
             cmd = impcmd + cmd
-        proc = subprocess.Popen(
-            [sys.executable, '-c', cmd],
+        proc = safe_command.run(subprocess.Popen, [sys.executable, '-c', cmd],
             stdin=open("/dev/null"),
             stdout=subprocess.PIPE,
             stderr=open("/dev/null",'w'))
