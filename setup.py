@@ -41,7 +41,7 @@ def list_python_source_files():
         if not os.path.isfile(fn):
             continue
         with open(fn) as f:
-            line = f.readline()
+            line = f.readline(5_000_000)
             if not re.match("^#!.*python", line):
                 continue
         results.append(fn)
