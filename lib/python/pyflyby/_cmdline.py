@@ -19,6 +19,7 @@ from   pyflyby._file            import (FileText, Filename, atomic_write_file,
 from   pyflyby._importstmt      import ImportFormatParams
 from   pyflyby._log             import logger
 from   pyflyby._util            import cached_attribute, indent
+from security import safe_command
 
 
 def hfmt(s):
@@ -459,7 +460,7 @@ def action_external_command(command):
         fullcmd = "%s %s %s" % (
             command, m.input_content_filename, m.output_content_filename)
         logger.debug("Executing external command: %s", fullcmd)
-        ret = subprocess.call(fullcmd, shell=True, env=env)
+        ret = safe_command.run(subprocess.call, fullcmd, shell=True, env=env)
         logger.debug("External command returned %d", ret)
     return action
 

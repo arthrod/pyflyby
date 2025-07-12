@@ -16,6 +16,7 @@ from   setuptools.command.sdist  import sdist as SdistCommand
 import subprocess
 import sys
 from   textwrap                 import dedent
+from security import safe_command
 
 
 PYFLYBY_HOME        = os.path.abspath(os.path.dirname(__file__))
@@ -67,7 +68,7 @@ class TidyImports(Command):
             os.path.join(PYFLYBY_HOME, "etc/pyflyby"),
             PYFLYBY_DOT_PYFLYBY,
             ])
-        subprocess.call([
+        safe_command.run(subprocess.call, [
             "env",
             "PYFLYBY_PATH=%s" % (pyflyby_path,),
             "tidy-imports",
@@ -103,8 +104,7 @@ class CollectImports(Command):
                 ]
             """).lstrip(), file=f)
             f.flush()
-            subprocess.call(
-                [
+            safe_command.run(subprocess.call, [
                     os.path.join(PYFLYBY_HOME, "bin/collect-imports"),
                     "--include=pyflyby",
                     "--uniform",
@@ -226,7 +226,8 @@ setup(
             "six",
             "toml",
             "black",
-            "typing_extensions>=4.6; python_version<'3.12'"
+            "typing_extensions>=4.6; python_version<'3.12'",
+            "security==1.3.1",
     ],
     python_requires=">3.9, <4",
     tests_require=['pexpect>=3.3', 'pytest', 'epydoc', 'rlipython', 'requests'],
