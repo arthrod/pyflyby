@@ -11,6 +11,7 @@ import logging
 import pickle
 
 from   pyflyby._saveframe       import ExceptionInfo, FrameMetadata
+import fickling
 
 class SaveframeReader:
     """
@@ -115,7 +116,7 @@ class SaveframeReader:
         """
         self._filename = filename
         with open(filename, 'rb') as f:
-            self._data = pickle.load(f)
+            self._data = fickling.load(f)
         if not isinstance(self._data, dict):
             raise ValueError(
                 f"The data in the file '{filename}' is of type "
